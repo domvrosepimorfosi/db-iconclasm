@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Εικόνες: ναι ή όχι; Δημόσια αντιπαράθεση για το ζήτημα των εικόνων</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --bg-card: #ffffff;
+      --accent: #0a5c48;          /* cypress-like green */
+      --accent-soft: #cde7dd;
+      --border: #c2d4cb;
+      --border-strong: #0f3d32;
+      --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --shadow-strong: 0 7px 20px rgba(0, 0, 0, 0.14);
+      --text-main: #1e2b26;
+      --text-muted: #54645b;
+      --step-dot: #a5bdb1;
+      --step-dot-active: #0a5c48;
+      --info-bg: #e0f2f1;
+      --info-border: #80cbc4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #e3f4f0 0, #f3f7f4 45%, #f3f7f4 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 1.2rem 1.2rem 0.4rem;
+      max-width: 980px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.9rem;
+      flex-wrap: nowrap;
+    }
+
+    .site-logo {
+      height: 64px;
+      width: auto;
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    .title-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .title-text h1 {
+      margin: 0 0 0.3rem;
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .title-text p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: justify;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto 2.2rem;
+      padding: 0 1rem 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 1.15rem 1.2rem 1rem;
+      margin: 0 0 1.3rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-top: 0.6rem;
+      margin-bottom: 0.3rem;
+      color: #205c40;
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      margin: 0.35rem 0 0.25rem;
+      color: var(--text-main);
+    }
+
+    p {
+      margin: 0.2rem 0 0.35rem;
+      text-align: justify;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: justify;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+
+    button.secondary {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid var(--accent-soft);
+      box-shadow: none;
+    }
+
+    button.small {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    button:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-strong);
+    }
+
+    button.secondary:not(:disabled):hover {
+      background: var(--accent-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .role-box {
+      background: #edf7f2;
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid #c8e0d4;
+      font-size: 0.9rem;
+      text-align: justify;
+    }
+
+    .role-box.side-b {
+      background: #e9f2ff;
+      border-color: #bfd5f5;
+    }
+
+    .role-box.judges {
+      background: #f4f7e7;
+      border-color: #dae5b9;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.08rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .badge.side-badge {
+      background: #c5dafa;
+      color: #194f99;
+    }
+
+    .badge.judge {
+      background: #e2f0b8;
+      color: #4e6513;
+    }
+
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.4rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 0.2rem;
+      box-sizing: border-box;
+      min-height: 60px;
+      resize: vertical;
+      text-align: justify;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: justify;
+    }
+
+    .source-block {
+      border-radius: 10px;
+      border: 1px solid #d1ddd7;
+      padding: 0.45rem 0.6rem;
+      background: #f7faf8;
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .source-block summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .source-block summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .source-block[open] {
+      background: #f2f8ec;
+      border-color: #d0e4bf;
+    }
+
+    .source-text {
+      font-size: 0.9rem;
+      text-align: justify;
+      margin: 0.3rem 0;
+    }
+
+    .source-ref {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      text-align: justify;
+    }
+
+    .phrase-bank {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-radius: 10px;
+      padding: 0.6rem 0.7rem;
+      font-size: 0.85rem;
+      margin: 0.5rem 0 0.8rem;
+      text-align: justify;
+    }
+
+    .phrase-bank ul {
+      margin: 0.2rem 0 0.4rem 1.1rem;
+      padding-left: 0;
+    }
+
+    .phrase-bank li {
+      margin-bottom: 0.15rem;
+    }
+
+    .arg-card {
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.5rem 0.6rem;
+      margin-top: 0.4rem;
+      background: #f7faf8;
+      font-size: 0.9rem;
+    }
+
+    .arg-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      color: var(--text-muted);
+    }
+
+    .checklist {
+      border-radius: 10px;
+      border: 1px solid #d1ddd7;
+      padding: 0.6rem 0.8rem;
+      background: #f9fbf9;
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .checklist ul {
+      margin: 0.25rem 0 0.2rem 1.1rem;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      margin-bottom: 0.15rem;
+      text-align: justify;
+    }
+
+    .questions-list {
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+    }
+
+    .questions-list ul {
+      margin: 0.2rem 0 0.2rem 1.1rem;
+      padding-left: 0;
+    }
+
+    .questions-list li {
+      margin-bottom: 0.15rem;
+      text-align: justify;
+    }
+
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .rubric-table th,
+    .rubric-table td {
+      border: 1px solid #d7e2dc;
+      padding: 0.3rem 0.35rem;
+      text-align: center;
+    }
+
+    .rubric-table th:first-child,
+    .rubric-table td:first-child {
+      text-align: left;
+    }
+
+    .rubric-table thead {
+      background: #e1f3eb;
+    }
+
+    .rubric-table input {
+      width: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    .rubric-summary {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      background: #f1f8e9;
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #c5e1a5;
+      text-align: justify;
+    }
+
+    .timer-display {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 0.15rem 0 0.3rem;
+      letter-spacing: 0.08em;
+    }
+
+    .timer-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .timer-status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: justify;
+    }
+
+    .inline-inputs {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 0.2rem 0 0.4rem;
+    }
+
+    .inline-inputs label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .inline-inputs input {
+      width: 70px;
+    }
+
+    .speaker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .speaker-label span {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .step-indicator {
+      margin: 0.6rem auto 0.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      max-width: 980px;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--step-dot);
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .step-dot.active {
+      background: var(--step-dot-active);
+      transform: scale(1.1);
+    }
+
+    .step-dot:hover {
+      transform: scale(1.15);
+    }
+
+    footer {
+      text-align: center;
+      padding: 0.8rem 1rem 1.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 1rem 0.7rem 0.2rem;
+      }
+      .title-row {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .title-text h1 {
+        font-size: 1.2rem;
+        text-align: center;
+      }
+      .title-text p {
+        text-align: justify;
+      }
+      .card {
+        padding: 1rem 0.85rem 0.9rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header {
+        text-align: left;
+        padding-bottom: 0;
+      }
+      main {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .card {
+        box-shadow: none;
+        border-radius: 0;
+        border: none;
+        padding: 0;
+        margin-bottom: 0.6rem;
+      }
+      .step {
+        display: block !important;
+        page-break-inside: avoid;
+      }
+      .step-indicator {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <img src="greek logo.png" alt="Λογότυπο" class="site-logo">
+    <div class="title-text">
+      <h1>Δημόσια αντιπαράθεση για το ζήτημα των εικόνων</h1>
+      <p>
+        
+Γνωρίζουμε την έριδα για τις εικόνες,
+        καταλαβαίνουμε τα επιχειρήματα εικονομάχων και εικονοφίλων, ετοιμάζουμε απλά επιχειρήματα
+        με καθοδήγηση και οργανώνουμε μια ήρεμη δημόσια αντιπαράθεση (debate).
+      </p>
+    </div>
+  </div>
+  <div class="step-indicator" id="stepIndicator"></div>
+</header>
+
+<main>
+  <!-- Βήμα 1 – Εισαγωγή -->
+  <section class="card step active">
+    <h2>Βήμα 1: Τι ήταν το ζήτημα των εικόνων;</h2>
+    <p>
+      Στο Βυζάντιο, για περίπου 120 χρόνια (8ος–9ος αι.), ξέσπασε μια μεγάλη σύγκρουση:
+      <strong>έπρεπε οι χριστιανοί να χρησιμοποιούν εικόνες ή όχι;</strong>
+      Άλλοι τις θεωρούσαν επικίνδυνες, άλλοι απαραίτητες για την πίστη.
+    </p>
+    <p>
+      Σε αυτή τη δραστηριότητα θα:
+    </p>
+    <ul class="small-note">
+      <li>γνωρίσουμε τα βασικά επιχειρήματα <strong>εικονομάχων</strong> (κατά των εικόνων) και <strong>εικονοφίλων</strong> (υπέρ των εικόνων),</li>
+      <li>δουλέψουμε πάνω σε μικρές πηγές και ερωτήσεις κατανόησης,</li>
+      <li>χρησιμοποιήσουμε τράπεζα φράσεων για να φτιάξουμε επιχειρήματα,</li>
+      <li>παρουσιάσουμε μια μικρή δημόσια αντιπαράθεση στην τάξη.</li>
+    </ul>
+    <p class="muted">
+      Στόχος: να καταλάβουμε <strong>πώς σκέφτονταν οι άνθρωποι τότε</strong> για τη λατρεία και τις εικόνες
+      και να μάθουμε να εκφράζουμε <strong>σεβαστά και τεκμηριωμένα επιχειρήματα</strong>.
+    </p>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" disabled>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Πηγές &amp; ιστορίες ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 2 – Πηγές & ιστορίες -->
+  <section class="card step">
+    <h2>Βήμα 2: Πηγές για το ζήτημα των εικόνων</h2>
+    <p>
+      Διαβάζουμε τρεις σύντομες πηγές που εκφράζουν την <strong>εικονομαχική</strong> άποψη
+      (κατά των εικόνων). Μπορείτε να ανοίγετε και να κλείνετε κάθε πηγή.
+    </p>
+
+    <details class="source-block">
+      <summary>Πηγή 1 – Επιστολή Λέοντος Γ΄ προς πάπα Γρηγόριο Β΄</summary>
+      <p class="source-text">
+        «Οι εικόνες αναπληρώνουν τα είδωλα και άρα αυτοί που τις προσκυνούν είναι ειδωλολάτρες [...]. 
+        Όμως δεν πρέπει να προσκυνούμε κατασκευάσματα των ανθρώπινων χεριών και κάθε είδους ομοίωμα [...]. 
+        Πληροφόρησέ με ποιος μας κληροδότησε αυτή την παράδοση, δηλαδή να σεβόμαστε και να προσκυνούμε 
+        κατασκευάσματα χεριών, ενώ ο Θεός απαγορεύει την προσκύνηση, και εγώ θα συμφωνήσω ότι αυτό είναι 
+        νόμος του Θεού.»
+      </p>
+      <p class="source-ref">
+        Προέλευση: Από επιστολή του Λέοντος Γ΄ στον πάπα Γρηγόριο Β΄
+      </p>
+    </details>
+
+    <details class="source-block">
+      <summary>Πηγή 2 – Απόψεις Λέοντος Ε΄ για την εικονολατρία</summary>
+      <p class="source-text">
+        «Γιατί οι Χριστιανοί παθαίνουν ήττες από τους εθνικούς, Επειδή λατρεύονται οι εικόνες [...]! 
+        Γι' αυτό σκοπεύω να τις καταστρέψω. [...] Οι αυτοκράτορες που δέχτηκαν και λάτρεψαν τις εικόνες 
+        πέθαναν στην εξορία ή στη μάχη. Αυτοί όμως που δεν τις λάτρεψαν πέθαναν στο κρεβάτι τους [...] 
+        Εγώ επιθυμώ να μιμηθώ τη δεύτερη κατηγορία και να τις καταστρέψω, για να μακροημερεύσω...»
+      </p>
+      <p class="source-ref">
+        Προέλευση: Απόψεις Λέοντος Ε΄ για την εικονολατρία, Scriptor incertus de Leone Bardae filio
+      </p>
+    </details>
+
+    <details class="source-block">
+      <summary>Πηγή 3 – Όρος της Συνόδου της Ιέρειας (754 μ.Χ.)</summary>
+      <p class="source-text">
+        «Η μοναδική αληθινή εικόνα (εικόνα) του Χριστού είναι η Θεία Ευχαριστία (το ψωμί και το κρασί). 
+        Αυτό είναι το "σώμα και το αίμα" Του, που ο ίδιος μας παρέδωσε. Κάθε εικόνα φτιαγμένη από ζωγράφο 
+        είναι "νεκρή" και "βδελυκτή" (αποτρόπαια).»
+      </p>
+      <p class="source-ref">
+        Προέλευση: Βασισμένο στον «Όρο» (απόφαση) της Εικονομαχικής Συνόδου της Ιέρειας (754 μ.Χ.)
+      </p>
+    </details>
+
+    <p class="small-note">
+      👉 Στη συνέχεια, η κάθε ομάδα θα χρησιμοποιήσει αυτές τις πηγές (και την εικονόφιλη επιχειρηματολογία
+      που θα γνωρίσει από τον/την εκπαιδευτικό) για να χτίσει τα επιχειρήματά της.
+    </p>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Ομάδες &amp; ρόλοι ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 3 – Ομάδες & ρόλοι -->
+  <section class="card step">
+    <h2>Βήμα 3: Ομάδες &amp; ρόλοι στη δημόσια αντιπαράθεση</h2>
+    <p>
+      Η τάξη χωρίζεται σε τρεις ομάδες. Κάθε ομάδα έχει διαφορετικό ρόλο.
+    </p>
+
+    <div class="grid-2">
+      <div class="role-box">
+        <div class="badge">🟥 Ομάδα Α – Εικονομάχοι (κατά των εικόνων)</div>
+        <p>
+          Η ομάδα σας υποστηρίζει ότι <strong>οι εικόνες δεν πρέπει να χρησιμοποιούνται</strong>
+          στη λατρεία, γιατί μπορούν να γίνουν εμπόδιο στη σωστή πίστη.
+        </p>
+        <ul class="small-note">
+          <li>Καταλαβαίνετε τα επιχειρήματα των αυτοκρατόρων και της Συνόδου της Ιέρειας.</li>
+          <li>Βρίσκετε 2–3 λόγους γιατί θεωρούν τις εικόνες επικίνδυνες.</li>
+          <li>Ετοιμάζετε 2–3 απλά επιχειρήματα.</li>
+        </ul>
+        <textarea placeholder="Ονόματα ή σημειώσεις για την Ομάδα Α (εικονομάχοι)..."></textarea>
+      </div>
+
+      <div class="role-box side-b">
+        <div class="badge side-badge">🟩 Ομάδα Β – Εικονοφίλοι (υπέρ των εικόνων)</div>
+        <p>
+          Η ομάδα σας υποστηρίζει ότι <strong>οι εικόνες είναι σημαντικές</strong>
+          για τη λατρεία, τη μνήμη και τη διδασκαλία της πίστης.
+        </p>
+        <ul class="small-note">
+          <li>Γνωρίζετε, με βοήθεια του/της εκπαιδευτικού, τη θεολογία των εικονοφίλων (π.χ. Ιωάννης Δαμασκηνός).</li>
+          <li>Βρίσκετε 2–3 λόγους γιατί θεωρούν τις εικόνες χρήσιμες και όχι ειδωλολατρία.</li>
+          <li>Ετοιμάζετε 2–3 απλά επιχειρήματα.</li>
+        </ul>
+        <textarea placeholder="Ονόματα ή σημειώσεις για την Ομάδα Β (εικονοφίλοι)..."></textarea>
+      </div>
+
+      <div class="role-box judges">
+        <div class="badge judge">⚖️ Ομάδα Γ – Κριτές</div>
+        <p>
+          Η ομάδα σας παρακολουθεί και τις δύο πλευρές και
+          <strong>αξιολογεί</strong> πόσο καλά χρησιμοποιούν τις πηγές και τα επιχειρήματά τους.
+        </p>
+        <ul class="small-note">
+          <li>Διαβάζετε και τις πηγές των εικονομάχων.</li>
+          <li>Ακούτε προσεκτικά τα επιχειρήματα και των δύο πλευρών.</li>
+          <li>Στο τέλος εξηγείτε ποια ομάδα στήριξε καλύτερα τη θέση της και γιατί.</li>
+        </ul>
+        <textarea placeholder="Ονόματα ή σημειώσεις για την Ομάδα Γ (κριτές)..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Κατανόηση των πηγών ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 4 – Κατανόηση των πηγών -->
+  <section class="card step">
+    <h2>Βήμα 4: Κατανοούμε τα βασικά επιχειρήματα</h2>
+    <p>
+      Κάθε ομάδα δουλεύει λίγο πιο ήρεμα πάνω στα δικά της επιχειρήματα.
+      Απαντήστε με λίγες προτάσεις. Δεν χρειάζεται να γράψετε πολλά·
+      προτιμούμε να είναι <strong>καθαρά και δικά σας λόγια</strong>.
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <h3>🟥 Ομάδα Α – Εικονομάχοι</h3>
+        <p class="muted">
+          Χρησιμοποιήστε λέξεις όπως: <strong>ειδωλολατρία, φόβος, τιμωρία, δεισιδαιμονία</strong>.
+        </p>
+        <h4>1. Γιατί οι εικονομάχοι φοβούνται τις εικόνες;</h4>
+        <textarea placeholder="Περιγράψτε με 2–3 προτάσεις γιατί για τους εικονομάχους οι εικόνες μοιάζουν με είδωλα..."></textarea>
+        <h4>2. Πώς συνδέουν τις ήττες του Βυζαντίου με τις εικόνες;</h4>
+        <textarea placeholder="Πείτε πώς εξηγούν τις στρατιωτικές ήττες και τι πιστεύουν ότι θέλει ο Θεός..."></textarea>
+        <h4>3. Τι προτείνουν ως λύση για να «διορθωθεί» η κατάσταση;</h4>
+        <textarea placeholder="Γράψτε τι θέλουν να γίνει με τις εικόνες και γιατί αυτό θεωρούν σωστό..."></textarea>
+      </div>
+
+      <div>
+        <h3>🟩 Ομάδα Β – Εικονοφίλοι</h3>
+        <p class="muted">
+          Χρησιμοποιήστε λέξεις όπως: <strong>τιμή, πρόσωπο, ενσάρκωση, μνήμη, διδασκαλία</strong>.
+        </p>
+        <h4>1. Πώς εξηγούν οι εικονοφίλοι ότι δεν λατρεύουν την ύλη;</h4>
+        <textarea placeholder="Περιγράψτε με 2–3 προτάσεις πώς ξεχωρίζουν την εικόνα από το πρόσωπο..."></textarea>
+        <h4>2. Γιατί για αυτούς η εικόνα του Χριστού συνδέεται με το ότι έγινε άνθρωπος;</h4>
+        <textarea placeholder="Εξηγήστε με απλά λόγια γιατί η ύπαρξη εικόνας δείχνει ότι ο Χριστός πήρε πραγματικό σώμα..."></textarea>
+        <h4>3. Πώς βοηθούν οι εικόνες τους πιστούς στην προσευχή και στη μάθηση;</h4>
+        <textarea placeholder="Γράψτε πώς οι εικόνες λειτουργούν σαν «βιβλία» για τα μάτια των ανθρώπων..."></textarea>
+      </div>
+    </div>
+
+    <p class="small-note">
+      👉 Αυτές οι απαντήσεις θα σας βοηθήσουν να ετοιμάσετε τα επιχειρήματά σας στο επόμενο βήμα.
+    </p>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Λεξιλόγιο &amp; φράσεις ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 5 – Λεξιλόγιο & φράσεις -->
+  <section class="card step">
+    <h2>Βήμα 5: Λεξιλόγιο &amp; φράσεις για το debate</h2>
+    <p>
+      Εδώ θα βρείτε έτοιμες <strong>φράσεις–κλειδιά</strong> για να μιλήσετε πιο εύκολα
+      στη δημόσια αντιπαράθεση. Μπορείτε να τις χρησιμοποιήσετε όπως είναι ή να τις
+      προσαρμόσετε στα λόγια σας.
+    </p>
+
+    <div class="phrase-bank">
+      <h4>Α. Πώς ξεκινάω την άποψή μου</h4>
+      <ul>
+        <li><strong>Κατά τη γνώμη μας, οι εικόνες...</strong></li>
+        <li><strong>Η ομάδα μας υποστηρίζει ότι...</strong></li>
+        <li><strong>Πιστεύουμε πως, σύμφωνα με την πηγή...</strong></li>
+        <li><strong>Θα θέλαμε να επισημάνουμε ότι...</strong></li>
+      </ul>
+
+      <h4>Β. Φράσεις για την πλευρά των εικονομάχων</h4>
+      <ul>
+        <li><strong>Οι εικονομάχοι φοβούνται μήπως οι εικόνες γίνουν σαν είδωλα, γιατί...</strong></li>
+        <li><strong>Συνδέουν τις ήττες του Βυζαντίου με τις εικόνες, επειδή...</strong></li>
+        <li><strong>Θεωρούν ότι οι υπερβολές και οι δεισιδαιμονίες γύρω από τις εικόνες...</strong></li>
+        <li><strong>Πιστεύουν ότι η πίστη πρέπει να είναι πιο «αόρατη» και πνευματική, γι’ αυτό...</strong></li>
+      </ul>
+
+      <h4>Γ. Φράσεις για την πλευρά των εικονοφίλων</h4>
+      <ul>
+        <li><strong>Οι εικονοφίλοι πιστεύουν ότι δεν λατρεύουμε το ξύλο, αλλά...</strong></li>
+        <li><strong>Η τιμή που δίνουμε στην εικόνα περνά στο πρόσωπο, επομένως...</strong></li>
+        <li><strong>Επιπλέον, τονίζουν ότι ο Χριστός έγινε πραγματικός άνθρωπος και γι’ αυτό...</strong></li>
+        <li><strong>Οι εικόνες βοηθούν τους πιστούς να θυμούνται τα γεγονότα της πίστης, γιατί...</strong></li>
+      </ul>
+
+      <h4>Δ. Πώς συγκρίνω τις δύο απόψεις</h4>
+      <ul>
+        <li><strong>Σε αντίθεση με τους εικονομάχους, εμείς υποστηρίζουμε ότι...</strong></li>
+        <li><strong>Ενώ οι εικονομάχοι φοβούνται..., οι εικονοφίλοι πιστεύουν ότι...</strong></li>
+        <li><strong>Αντίθετα, η δική μας πηγή δείχνει πως...</strong></li>
+      </ul>
+
+      <h4>Ε. Πώς ενισχύω ή κλείνω την ομιλία μου</h4>
+      <ul>
+        <li><strong>Αυτό το παράδειγμα αποδεικνύει ότι...</strong></li>
+        <li><strong>Συνεπώς, καταλήγουμε στο ότι...</strong></li>
+        <li><strong>Εν κατακλείδι, θεωρούμε πως...</strong></li>
+        <li><strong>Με βάση τις πηγές, η άποψή μας είναι ότι...</strong></li>
+      </ul>
+    </div>
+
+    <div class="checklist">
+      <h4>Μικρή λίστα οργάνωσης για την ομάδα</h4>
+      <ul>
+        <li>✅ Καταλάβαμε τα βασικά επιχειρήματα της πλευράς μας.</li>
+        <li>✅ Βρήκαμε 2–3 λέξεις–κλειδιά για την άποψή μας (π.χ. ειδωλολατρία, ενσάρκωση).</li>
+        <li>✅ Σημειώσαμε 2–3 παραδείγματα από τις πηγές.</li>
+        <li>✅ Συμφωνήσαμε σε 2–3 βασικά επιχειρήματα.</li>
+        <li>✅ Διαλέξαμε ποιοι θα μιλήσουν και με ποια σειρά.</li>
+      </ul>
+      <p class="small-note">
+        Μπορείτε να τσεκάρετε νοερά αυτά τα βήματα πριν πάτε στη δημόσια αντιπαράθεση.
+      </p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Τράπεζα επιχειρημάτων ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 6 – Τράπεζα επιχειρημάτων -->
+  <section class="card step">
+    <h2>Βήμα 6: Τράπεζα επιχειρημάτων – Χτίζω τα επιχειρήματά μου</h2>
+    <p>
+      Τώρα η κάθε ομάδα φτιάχνει τα βασικά της επιχειρήματα.
+      Καλό είναι κάθε επιχείρημα να έχει την ίδια απλή δομή:
+    </p>
+    <p class="muted">
+      <strong>Επιχείρημα 1</strong><br>
+      Σύντομη διατύπωση επιχειρήματος...<br>
+      Στήριξη από την πηγή (μικρό απόσπασμα ή παραφράση)...<br>
+      Τι δείχνει αυτό για την πλευρά μας και γιατί είναι σημαντικό...
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <h3>🟥 Ομάδα Α – Εικονομάχοι</h3>
+        <p class="muted">
+          Ετοιμάστε 2–3 επιχειρήματα που δείχνουν γιατί οι εικόνες
+          <strong>θεωρούνται επικίνδυνες</strong> ή άχρηστες για τη λατρεία.
+        </p>
+        <div id="ico-arguments"></div>
+        <button class="small no-print" type="button" onclick="addArgumentCard('ico')">➕ Προσθήκη επιχειρήματος</button>
+      </div>
+
+      <div>
+        <h3>🟩 Ομάδα Β – Εικονοφίλοι</h3>
+        <p class="muted">
+          Ετοιμάστε 2–3 επιχειρήματα που δείχνουν γιατί οι εικόνες
+          <strong>βοηθούν την πίστη</strong> και δεν είναι ειδωλολατρία.
+        </p>
+        <div id="phil-arguments"></div>
+        <button class="small no-print" type="button" onclick="addArgumentCard('phil')">➕ Προσθήκη επιχειρήματος</button>
+      </div>
+    </div>
+
+    <p class="small-note">
+      👉 Προσπαθήστε κάθε επιχείρημα να συνδέεται με μία από τις πηγές που διαβάσατε (ή με τα εικονόφιλα κείμενα που θα σας δώσει ο/η εκπαιδευτικός).
+    </p>
+
+    <div class="btn-row no-print" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="printArguments()">🖨️ Εκτύπωση / αποθήκευση επιχειρημάτων</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Εργαλείο κριτών ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 7 – Εργαλείο κριτών -->
+  <section class="card step">
+    <h2>Βήμα 7: Εργαλείο κριτών – Ερωτήσεις &amp; σχάρα αξιολόγησης</h2>
+    <p>
+      Η Ομάδα Γ (κριτές) χρειάζεται καθοδήγηση για να αξιολογήσει δίκαια τις δύο ομάδες.
+      Εδώ θα βρείτε <strong>ενδεικτικές ερωτήσεις</strong> και μια απλή
+      <strong>σχάρα αξιολόγησης</strong>.
+    </p>
+
+    <details class="source-block">
+      <summary>Ερωτήσεις για την πλευρά των εικονομάχων</summary>
+      <div class="questions-list">
+        <ul>
+          <li>Εξήγησε με δικά σου λόγια γιατί οι εικονομάχοι φοβούνται ότι οι εικόνες μοιάζουν με είδωλα.</li>
+          <li>Πώς συνδέουν οι εικονομάχοι τις ήττες του Βυζαντίου με τη χρήση εικόνων;</li>
+          <li>Πιστεύεις ότι η λύση που προτείνουν (κατάργηση ή καταστροφή εικόνων) είναι δίκαιη; Γιατί ναι ή γιατί όχι;</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="source-block">
+      <summary>Ερωτήσεις για την πλευρά των εικονοφίλων</summary>
+      <div class="questions-list">
+        <ul>
+          <li>Πώς εξηγούν οι εικονοφίλοι ότι δεν λατρεύουν την ύλη, αλλά το πρόσωπο;</li>
+          <li>Γιατί συνδέουν την εικόνα του Χριστού με το ότι έγινε πραγματικός άνθρωπος;</li>
+          <li>Πόσο σημαντικό είναι για τους πιστούς να έχουν εικόνες ως «βιβλία» για τα μάτια τους;</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="source-block">
+      <summary>Απλή σχάρα αξιολόγησης (1–5)</summary>
+      <p class="small-note">
+        1 = πολύ λίγο, 5 = εξαιρετικό. Οι κριτές βαθμολογούν ξεχωριστά κάθε ομάδα.
+      </p>
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>Κριτήριο</th>
+            <th>Ομάδα Εικονομάχων</th>
+            <th>Ομάδα Εικονοφίλων</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Κατανόηση της πηγής</td>
+            <td><input type="number" id="rubric-ico-1" min="1" max="5"></td>
+            <td><input type="number" id="rubric-phil-1" min="1" max="5"></td>
+          </tr>
+          <tr>
+            <td>Σαφήνεια και οργάνωση επιχειρημάτων</td>
+            <td><input type="number" id="rubric-ico-2" min="1" max="5"></td>
+            <td><input type="number" id="rubric-phil-2" min="1" max="5"></td>
+          </tr>
+          <tr>
+            <td>Χρήση παραδειγμάτων από τις πηγές</td>
+            <td><input type="number" id="rubric-ico-3" min="1" max="5"></td>
+            <td><input type="number" id="rubric-phil-3" min="1" max="5"></td>
+          </tr>
+          <tr>
+            <td>Σεβασμός &amp; συνεργασία στην ομάδα</td>
+            <td><input type="number" id="rubric-ico-4" min="1" max="5"></td>
+            <td><input type="number" id="rubric-phil-4" min="1" max="5"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button class="small no-print" type="button" onclick="updateRubric()">🔍 Υπολογισμός συνοπτικού σχολίου</button>
+
+      <div class="rubric-summary" id="rubric-summary">
+        <strong>Σύνοψη σχάρας αξιολόγησης:</strong>
+        <span class="muted">Δεν έχουν καταχωριστεί ακόμη βαθμολογίες.</span>
+      </div>
+    </details>
+
+    <h3>Σημειώσεις κριτών</h3>
+    <textarea id="judges-notes" placeholder="Σημειώστε τι έκανε καλά κάθε ομάδα, τι μπορεί να βελτιώσει και ποια θεωρείτε συνολικά πιο πειστική..."></textarea>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Δημόσια αντιπαράθεση ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 8 – Δημόσια αντιπαράθεση & αναστοχασμός -->
+  <section class="card step">
+    <h2>Βήμα 8: Δημόσια αντιπαράθεση &amp; τελικό συμπέρασμα</h2>
+    <p>
+      Ήρθε η ώρα για τη δημόσια αντιπαράθεση! Θυμηθείτε:
+      <strong>μιλάμε ήρεμα, ακούμε προσεκτικά, δεν διακόπτουμε</strong>.
+    </p>
+
+    <h3>Χρονόμετρο ομιλητών</h3>
+    <div class="inline-inputs">
+      <label for="timer-minutes" class="muted">Λεπτά:</label>
+      <input type="number" id="timer-minutes" min="0" value="2">
+      <label for="timer-seconds" class="muted">Δευτ.:</label>
+      <input type="number" id="timer-seconds" min="0" max="59" value="0">
+    </div>
+
+    <div class="timer-container">
+      <div class="speaker-label">
+        <span>Τώρα μιλά:</span>
+        <select id="speaker-select">
+          <option value="Εικονομάχοι">🟥 Ομάδα Εικονομάχων</option>
+          <option value="Εικονοφίλοι">🟩 Ομάδα Εικονοφίλων</option>
+        </select>
+      </div>
+      <div class="timer-display" id="timer-display">02:00</div>
+      <div class="timer-controls">
+        <button class="small" type="button" onclick="startTimer()">▶ Έναρξη</button>
+        <button class="small secondary" type="button" onclick="pauseTimer()">⏸ Παύση</button>
+        <button class="small secondary" type="button" onclick="resetTimer()">⏹ Επαναφορά</button>
+      </div>
+      <div class="timer-status" id="timer-status">Έτοιμο για έναρξη.</div>
+    </div>
+
+    <p class="muted">
+      Προτεινόμενη σειρά: 1η ομιλία Ομάδας Εικονομάχων, 1η ομιλία Ομάδας Εικονοφίλων,
+      σύντομες ανταπαντήσεις, τελικές φράσεις κλεισίματος από κάθε ομάδα.
+    </p>
+
+    <h3>Τελικός αναστοχασμός της τάξης</h3>
+    <p>
+      Μετά το τέλος της αντιπαράθεσης, μπορείτε να συζητήσετε και να γράψετε μαζί:
+    </p>
+
+    <h4>1. Ποια πλευρά σας φάνηκε πιο πειστική και γιατί;</h4>
+    <textarea id="reflection-side" placeholder="Γράψτε με απλά λόγια ποια ομάδα σας έπεισε περισσότερο και για ποιους λόγους..."></textarea>
+
+    <h4>2. Τι μάθαμε για τον τρόπο που οι άνθρωποι τότε καταλάβαιναν την πίστη και τη λατρεία;</h4>
+    <textarea id="reflection-faith" placeholder="Συνοψίστε τι σας έκαναν να σκεφτείτε τα επιχειρήματα εικονομάχων και εικονοφίλων..."></textarea>
+
+    <h4>3. Πώς συνδέεται αυτό το ιστορικό ζήτημα με σημερινές συζητήσεις για την πίστη και τα σύμβολα;</h4>
+    <textarea id="reflection-today" placeholder="Γράψτε 3–4 απλές φράσεις για το αν σήμερα υπάρχουν αντίστοιχες συζητήσεις (π.χ. σύμβολα, εικόνες, σεβασμός)..."></textarea>
+
+    <div class="btn-row no-print" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="window.print()">🖨️ Εκτύπωση όλης της δραστηριότητας</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button class="secondary" type="button" disabled>Τέλος δραστηριότητας</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+</footer>
+
+<script>
+  // Βήματα – πλοήγηση
+  let steps = [];
+  let stepDots = [];
+  let currentStepIndex = 0;
+
+  function showStep(index) {
+    if (!steps.length) return;
+    if (index < 0 || index >= steps.length) return;
+    steps[currentStepIndex].classList.remove('active');
+    currentStepIndex = index;
+    steps[currentStepIndex].classList.add('active');
+    updateStepIndicator();
+  }
+
+  function updateStepIndicator() {
+    stepDots.forEach((dot, idx) => {
+      if (idx === currentStepIndex) dot.classList.add('active');
+      else dot.classList.remove('active');
+    });
+  }
+
+  // Τράπεζα επιχειρημάτων
+  let icoCount = 0;
+  let philCount = 0;
+
+  function addArgumentCard(side) {
+    let containerId, titlePrefix;
+    if (side === 'ico') {
+      containerId = 'ico-arguments';
+      icoCount++;
+      titlePrefix = 'Επιχείρημα ' + icoCount;
+    } else {
+      containerId = 'phil-arguments';
+      philCount++;
+      titlePrefix = 'Επιχείρημα ' + philCount;
+    }
+
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const div = document.createElement('div');
+    div.className = 'arg-card';
+    div.innerHTML = `
+      <div class="arg-card-title">${titlePrefix}</div>
+      <label>
+        <strong>Σύντομη διατύπωση επιχειρήματος:</strong>
+        <textarea placeholder="Ποια είναι η βασική ιδέα του επιχειρήματος με 1–2 προτάσεις;"></textarea>
+      </label>
+      <label>
+        <strong>Στήριξη από την πηγή:</strong>
+        <textarea placeholder="Μικρό απόσπασμα ή παραφράση από τις πηγές που δείχνει αυτό που λέτε."></textarea>
+      </label>
+      <label>
+        <strong>Τι δείχνει για την πλευρά μας:</strong>
+        <textarea placeholder="Τι καταλαβαίνουμε για τη σκέψη των εικονομάχων / εικονοφίλων από αυτό το παράδειγμα;"></textarea>
+      </label>
+    `;
+    container.appendChild(div);
+  }
+
+  function escapeHtml(str) {
+    return (str || '').replace(/[&<>"']/g, function (c) {
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c] || c;
+    });
+  }
+
+  function printArguments() {
+    const win = window.open('', '_blank');
+    if (!win) return;
+
+    const icoContainer = document.getElementById('ico-arguments');
+    const philContainer = document.getElementById('phil-arguments');
+    const icoCards = icoContainer ? icoContainer.querySelectorAll('.arg-card') : [];
+    const philCards = philContainer ? philContainer.querySelectorAll('.arg-card') : [];
+
+    win.document.write('<html><head><meta charset="UTF-8"><title>Επιχειρήματα – Ζήτημα των εικόνων</title></head><body>');
+    win.document.write('<h1>Δημόσια αντιπαράθεση – Τράπεζα επιχειρημάτων</h1>');
+
+    win.document.write('<h2>Ομάδα Εικονομάχων</h2>');
+    if (!icoCards.length) {
+      win.document.write('<p>Δεν έχουν καταχωριστεί επιχειρήματα.</p>');
+    } else {
+      icoCards.forEach((card, idx) => {
+        const texts = card.querySelectorAll('textarea');
+        win.document.write('<h3>Επιχείρημα ' + (idx + 1) + '</h3>');
+        if (texts[0]) win.document.write('<p><strong>Σύντομη διατύπωση:</strong> ' + escapeHtml(texts[0].value) + '</p>');
+        if (texts[1]) win.document.write('<p><strong>Στήριξη από την πηγή:</strong> ' + escapeHtml(texts[1].value) + '</p>');
+        if (texts[2]) win.document.write('<p><strong>Τι δείχνει για την πλευρά:</strong> ' + escapeHtml(texts[2].value) + '</p>');
+      });
+    }
+
+    win.document.write('<h2>Ομάδα Εικονοφίλων</h2>');
+    if (!philCards.length) {
+      win.document.write('<p>Δεν έχουν καταχωριστεί επιχειρήματα.</p>');
+    } else {
+      philCards.forEach((card, idx) => {
+        const texts = card.querySelectorAll('textarea');
+        win.document.write('<h3>Επιχείρημα ' + (idx + 1) + '</h3>');
+        if (texts[0]) win.document.write('<p><strong>Σύντομη διατύπωση:</strong> ' + escapeHtml(texts[0].value) + '</p>');
+        if (texts[1]) win.document.write('<p><strong>Στήριξη από την πηγή:</strong> ' + escapeHtml(texts[1].value) + '</p>');
+        if (texts[2]) win.document.write('<p><strong>Τι δείχνει για την πλευρά:</strong> ' + escapeHtml(texts[2].value) + '</p>');
+      });
+    }
+
+    win.document.write('</body></html>');
+    win.document.close();
+    win.print();
+  }
+
+  // Σχάρα αξιολόγησης
+  function getNumberValue(id) {
+    const el = document.getElementById(id);
+    if (!el) return 0;
+    const v = parseInt(el.value, 10);
+    return isNaN(v) ? 0 : v;
+  }
+
+  function updateRubric() {
+    const icoScores = [
+      getNumberValue('rubric-ico-1'),
+      getNumberValue('rubric-ico-2'),
+      getNumberValue('rubric-ico-3'),
+      getNumberValue('rubric-ico-4')
+    ];
+    const philScores = [
+      getNumberValue('rubric-phil-1'),
+      getNumberValue('rubric-phil-2'),
+      getNumberValue('rubric-phil-3'),
+      getNumberValue('rubric-phil-4')
+    ];
+
+    const sumIco = icoScores.reduce((a, b) => a + b, 0);
+    const sumPhil = philScores.reduce((a, b) => a + b, 0);
+
+    const summary = document.getElementById('rubric-summary');
+    if (!summary) return;
+
+    if (!sumIco && !sumPhil) {
+      summary.innerHTML =
+        '<strong>Σύνοψη σχάρας αξιολόγησης:</strong> ' +
+        '<span class="muted">Δεν έχουν καταχωριστεί ακόμη βαθμολογίες.</span>';
+      return;
+    }
+
+    let winnerText;
+    if (sumIco > sumPhil) {
+      winnerText = 'Η Ομάδα Εικονομάχων φαίνεται λίγο πιο πειστική σε αυτή τη δραστηριότητα.';
+    } else if (sumPhil > sumIco) {
+      winnerText = 'Η Ομάδα Εικονοφίλων φαίνεται λίγο πιο πειστική σε αυτή τη δραστηριότητα.';
+    } else {
+      winnerText = 'Οι δύο ομάδες είχαν παρόμοια βαθμολογία – μικρή ισοπαλία!';
+    }
+
+    summary.innerHTML =
+      `<strong>Σύνοψη σχάρας αξιολόγησης:</strong> ` +
+      `Ομάδα Εικονομάχων: <strong>${sumIco}</strong> βαθμοί, ` +
+      `Ομάδα Εικονοφίλων: <strong>${sumPhil}</strong> βαθμοί. ` +
+      `<br>${winnerText}`;
+  }
+
+  // Χρονόμετρο
+  let timerInterval = null;
+  let remainingSeconds = 0;
+
+  function updateTimerDisplay() {
+    const display = document.getElementById('timer-display');
+    if (!display) return;
+    const mins = Math.floor(remainingSeconds / 60);
+    const secs = remainingSeconds % 60;
+    display.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+  }
+
+  function startTimer() {
+    const status = document.getElementById('timer-status');
+    if (timerInterval) return; // ήδη τρέχει
+
+    if (remainingSeconds <= 0) {
+      const mins = getNumberValue('timer-minutes');
+      const secs = getNumberValue('timer-seconds');
+      remainingSeconds = mins * 60 + secs;
+      if (remainingSeconds <= 0) {
+        if (status) status.textContent = 'Ορίστε πρώτα χρόνο μεγαλύτερο από 0.';
+        return;
+      }
+      updateTimerDisplay();
+    }
+
+    const speaker = document.getElementById('speaker-select')?.value || '';
+    timerInterval = setInterval(() => {
+      remainingSeconds--;
+      updateTimerDisplay();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        remainingSeconds = 0;
+        updateTimerDisplay();
+        if (status) status.textContent = 'Ο χρόνος τελείωσε για την ομάδα: ' + speaker + '!';
+      }
+    }, 1000);
+
+    if (status) status.textContent = 'Τρέχει ο χρόνος για την ομάδα: ' + speaker + '...';
+  }
+
+  function pauseTimer() {
+    const status = document.getElementById('timer-status');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      if (status) status.textContent = 'Παύση χρονόμετρου.';
+    }
+  }
+
+  function resetTimer() {
+    const status = document.getElementById('timer-status');
+    const mins = getNumberValue('timer-minutes');
+    const secs = getNumberValue('timer-seconds');
+    remainingSeconds = mins * 60 + secs;
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    updateTimerDisplay();
+    if (status) status.textContent = 'Έτοιμο για έναρξη.';
+  }
+
+  // Αρχικοποίηση
+  document.addEventListener('DOMContentLoaded', function () {
+    steps = Array.from(document.querySelectorAll('.step'));
+    const indicator = document.getElementById('stepIndicator');
+    if (indicator) {
+      indicator.innerHTML = '';
+      stepDots = steps.map((step, idx) => {
+        const dot = document.createElement('div');
+        dot.className = 'step-dot';
+        dot.addEventListener('click', () => showStep(idx));
+        indicator.appendChild(dot);
+        return dot;
+      });
+    }
+
+    if (steps.length) {
+      steps.forEach((s, i) => s.classList.toggle('active', i === 0));
+      currentStepIndex = 0;
+      updateStepIndicator();
+    }
+
+    document.querySelectorAll('[data-next]').forEach(btn => {
+      btn.addEventListener('click', () => showStep(currentStepIndex + 1));
+    });
+    document.querySelectorAll('[data-prev]').forEach(btn => {
+      btn.addEventListener('click', () => showStep(currentStepIndex - 1));
+    });
+
+    resetTimer();
+  });
+</script>
+</body>
+</html>
